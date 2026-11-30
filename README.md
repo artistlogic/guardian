@@ -77,6 +77,17 @@ source .env && cast send "$TOKEN" "transfer(address,uint256)" \
 Records alerts; does not block transfers, move funds or hold keys. Next, all opt-in: allowlist-aware
 severity, a daily digest, and a response action behind a user-approved allowance.
 
+## AI usage
+
+| Part | AI involvement | How it was verified |
+|---|---|---|
+| Contract skeleton and comments | drafted with AI, reviewed line by line | `forge build`, `forge test` (13 tests), on-chain runs |
+| Tests | drafted with AI | `forge test -vv` passes; each case checked against contract behavior |
+| README, docs, dashboard copy | drafted with AI | every command executed manually on testnets |
+
+No AI runs at runtime: `react()` and `onAlert()` are deterministic contracts; the notifier only reads
+logs and posts HTTP. The transactions in §Proof were produced by real testnet transfers.
+
 ## Security
 
 No withdrawal path; the operator key can only change threshold, recipient or pause. Testnets only;
