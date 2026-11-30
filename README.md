@@ -12,7 +12,7 @@ On-chain record, delivered to you, and every hop verifiable — not only an even
 
 **Track 2 · Set It and Forget It** — personal automation anyone can use: no server, no hosted key.
 
-**Live** https://artistlogic.github.io/guardian/ · **Guide** [docs/INTEGRATION.md](docs/INTEGRATION.md) · **Security** [docs/SECURITY.md](docs/SECURITY.md)
+**Live** https://artistlogic.github.io/guardian/ · **Demo video** https://youtu.be/n0gqSWMg8fA · **Guide** [docs/INTEGRATION.md](docs/INTEGRATION.md) · **Security** [docs/SECURITY.md](docs/SECURITY.md)
 
 <img src="docs/architecture.svg" alt="Transfer on Sepolia, reactive contract on Lasna, callback on Sepolia" width="100%">
 

@@ -12,7 +12,7 @@
 
 **赛道 2 · Set It and Forget It** —— 个人自动化：不用托管服务器，不用托管私钥。
 
-**看板** https://artistlogic.github.io/guardian/ · **接入** [docs/INTEGRATION.md](docs/INTEGRATION.md) · **安全** [docs/SECURITY.md](docs/SECURITY.md)
+**看板** https://artistlogic.github.io/guardian/ · **演示视频** https://youtu.be/n0gqSWMg8fA · **接入** [docs/INTEGRATION.md](docs/INTEGRATION.md) · **安全** [docs/SECURITY.md](docs/SECURITY.md)
 
 <img src="docs/architecture.svg" alt="Sepolia 转账、Lasna Reactive 合约、Sepolia 回调" width="100%">
 
