@@ -61,6 +61,23 @@ source .env && cast send "$TOKEN" "transfer(address,uint256)" \
   --rpc-url "$SEPOLIA_RPC_URL" --private-key "$PRIVATE_KEY"
 ```
 
+## 验证
+
+```bash
+# Reactive 侧
+cast call <REACTIVE> "alerts()(uint256)"     --rpc-url https://lasna-rpc.rnk.dev/
+cast call <REACTIVE> "totalValue()(uint256)" --rpc-url https://lasna-rpc.rnk.dev/
+
+# 目标链侧
+cast call <CALLBACK> "count()(uint256)" --rpc-url https://ethereum-sepolia-rpc.publicnode.com
+
+# 已部署实例（第 2 节证据所用）
+# reactive 0xd9cda08baac9de9cbe658e553a8fd7112c7f7034 · callback 0xa070a801f8cd3f844e41e672d9e42380485cabe0
+```
+
+第 2 节转账后预期：`alerts() = 1`、`totalValue() = 10e18`、`count() = 1`；
+低于阈值的转账三者都不变。
+
 ## 工程
 
 13 个 Foundry 测试覆盖正常与失败路径；每次 push 自动跑 build 与 test。

@@ -62,6 +62,23 @@ source .env && cast send "$TOKEN" "transfer(address,uint256)" \
   --rpc-url "$SEPOLIA_RPC_URL" --private-key "$PRIVATE_KEY"
 ```
 
+## Verify
+
+```bash
+# reactive side
+cast call <REACTIVE> "alerts()(uint256)"     --rpc-url https://lasna-rpc.rnk.dev/
+cast call <REACTIVE> "totalValue()(uint256)" --rpc-url https://lasna-rpc.rnk.dev/
+
+# destination side
+cast call <CALLBACK> "count()(uint256)" --rpc-url https://ethereum-sepolia-rpc.publicnode.com
+
+# a deployed instance, used for the evidence in §Proof
+# reactive 0xd9cda08baac9de9cbe658e553a8fd7112c7f7034 · callback 0xa070a801f8cd3f844e41e672d9e42380485cabe0
+```
+
+Expected after the transfer in §Proof: `alerts() = 1`, `totalValue() = 10e18`, `count() = 1`.
+A transfer below the threshold leaves all three unchanged.
+
 ## Engineering
 
 13 Foundry tests over the normal and failure paths; CI runs build and tests on every push.
